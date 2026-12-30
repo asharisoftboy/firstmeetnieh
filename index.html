@@ -706,87 +706,91 @@
     }
 
     /* ==========================================================================
-       8. SLIDE 4 — A LITTLE SURPRISE (Video Player)
-       ========================================================================== */
-    .slide-4-title {
-      font-size: clamp(1.85rem, 7vw, 2.3rem);
-      margin-bottom: 18px;
-    }
+    /* 8. SLIDE 4 — A LITTLE SURPRISE (Video Player) */
+.slide-4-title {
+  font-size: clamp(1.85rem, 7vw, 2.3rem);
+  margin-bottom: 18px;
+}
 
-    .video-card {
-      width: 100%;
-      background-color: var(--bg-ivory);
-      border: 1px solid var(--border-soft);
-      border-radius: 22px;
-      padding: 12px;
-      box-shadow: var(--shadow-card);
-      margin-bottom: 18px;
-      position: relative;
-    }
+.video-card {
+  width: 100%;
+  background-color: var(--bg-ivory);
+  border: 1px solid var(--border-soft);
+  border-radius: 22px;
+  padding: 12px;
+  box-shadow: var(--shadow-card);
+  margin-bottom: 18px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
 
-    .video-wrapper {
-      width: 100%;
-      border-radius: 14px;
-      overflow: hidden;
-      background-color: #2c2119;
-      position: relative;
-      aspect-ratio: 9 / 12;
-      max-height: 410px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
+.video-wrapper {
+  width: 100%;
+  border-radius: 14px;
+  overflow: hidden;
+  background-color: #2c2119;
+  position: relative;
+  max-height: 410px;
+  display: flex;
+  flex-direction: column; /* ← Kunci agar tidak menyamping */
+  align-items: center;
+  justify-content: center;
+}
 
-    .video-wrapper video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
+.video-wrapper video {
+  width: 100%;
+  height: auto;
+  max-height: 410px;
+  object-fit: contain; /* ← Agar video utuh & tidak terpotong */
+  display: block;
+}
 
-    .video-fallback {
-      position: absolute;
-      inset: 0;
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-      text-align: center;
-      background-color: #f5e6e4;
-      color: var(--brown-dark);
-      gap: 10px;
-    }
+.video-fallback {
+  position: absolute;
+  inset: 0;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+  background-color: #f5e6e4;
+  color: var(--brown-dark);
+  gap: 10px;
+}
 
-    .video-fallback.show {
-      display: flex;
-    }
+.video-fallback.show {
+  display: flex;
+}
 
-    .video-fallback p {
-      font-size: 0.85rem;
-      color: var(--brown-mid);
-      line-height: 1.5;
-      max-width: 260px;
-    }
+.video-fallback p {
+  font-size: 0.85rem;
+  color: var(--brown-mid);
+  line-height: 1.5;
+  max-width: 260px;
+}
 
-    .video-fallback code {
-      background-color: #ead7d4;
-      padding: 2px 7px;
-      border-radius: 6px;
-      font-size: 0.78rem;
-      color: var(--brown-dark);
-    }
+.video-fallback code {
+  background-color: #ead7d4;
+  padding: 2px 7px;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  color: var(--brown-dark);
+}
 
-    .slide-4-caption {
-      font-family: var(--font-serif);
-      font-style: italic;
-      font-size: 1.08rem;
-      line-height: 1.55;
-      color: var(--brown-mid);
-      max-width: 360px;
-      margin: 0 auto 24px;
-    }
-
+.slide-4-caption {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.08rem;
+  line-height: 1.55;
+  color: var(--brown-mid);
+  max-width: 360px;
+  margin: 0 auto 24px;
+  text-align: center;
+}
     /* ==========================================================================
        9. SLIDE 5 — MY LITTLE CONFESSION & EVASIVE BUTTON
        ========================================================================== */
@@ -1142,12 +1146,19 @@ Tapi ini khusus buat Princess doang loch.</p>
         <span class="eyebrow">✦ A Little Surprise ✦</span>
         <h2 class="serif-title slide-4-title">Something I Prepared for You.</h2>
 
-        <div class="video-card">
-          <div class="video-wrapper">
-            <video id="surprise-video" controls playsinline preload="metadata">
-              <source src="assets/assets/WhatsApp Video 2026-12-30 at 15.19.47.mp4" type="video/mp4" />
-              Browser kamu tidak mendukung pemutaran video HTML5.
-            </video>
+        <!-- Pembungkus video HANYA untuk tag <video> -->
+<div class="video-frame">
+  <video controls playsinline>
+    <source src="assets/WhatsApp Video 2026-12-30 at 15.19.47.mp4" type="video/mp4">
+  </video>
+</div>
+
+<!-- Caption & Tombol di LUAR video-frame -->
+<p class="video-caption">
+  “It’s not about how big the gift is, but the little happiness I hope it brings to you.”
+</p>
+
+<button class="btn-primary">One Last Thing…</button>
 
            
 
