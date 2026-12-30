@@ -706,7 +706,9 @@
     }
 
     /* ==========================================================================
-    /* 8. SLIDE 4 — A LITTLE SURPRISE (Video Player) */
+ /* ==========================================================================
+   8. SLIDE 4 — A LITTLE SURPRISE (Video Player)
+   ========================================================================== */
 .slide-4-title {
   font-size: clamp(1.85rem, 7vw, 2.3rem);
   margin-bottom: 18px;
@@ -735,7 +737,7 @@
   position: relative;
   max-height: 410px;
   display: flex;
-  flex-direction: column; /* ← Kunci agar tidak menyamping */
+  flex-direction: column;
   align-items: center;
   justify-content: center;
 }
@@ -744,7 +746,7 @@
   width: 100%;
   height: auto;
   max-height: 410px;
-  object-fit: contain; /* ← Agar video utuh & tidak terpotong */
+  object-fit: contain;
   display: block;
 }
 
@@ -1146,21 +1148,16 @@ Tapi ini khusus buat Princess doang loch.</p>
         <span class="eyebrow">✦ A Little Surprise ✦</span>
         <h2 class="serif-title slide-4-title">Something I Prepared for You.</h2>
 
-        <!-- Pembungkus video HANYA untuk tag <video> -->
-<div class="video-frame">
-  <video controls playsinline>
-    <source src="assets/WhatsApp Video 2026-12-30 at 15.19.47.mp4" type="video/mp4">
-  </video>
-</div>
-
-<!-- Caption & Tombol di LUAR video-frame -->
-<p class="video-caption">
-  “It’s not about how big the gift is, but the little happiness I hope it brings to you.”
-</p>
-
-<button class="btn-primary">One Last Thing…</button>
-
-           
+        <div class="video-card">
+          <div class="video-wrapper">
+            <video id="surprise-video" controls playsinline preload="metadata">
+              <source src="assets/WhatsApp Video 2026-12-30 at 15.19.47.mp4" type="video/mp4" />
+            </video>
+            <div id="video-fallback" class="video-fallback">
+              <p>Video belum ditemukan di <code>assets/WhatsApp Video 2026-12-30 at 15.19.47.mp4</code></p>
+            </div>
+          </div>
+        </div>
 
         <p class="slide-4-caption">
           “It’s not about how big the gift is, but the little happiness I hope it brings to you.”
